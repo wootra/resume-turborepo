@@ -38,3 +38,7 @@ yarn-error.log*
 # vercel
 .vercel
 .env*.local
+
+# generated from apps/svg-table-docs
+apps/astro-resume/public/svg-table/
+.astro/

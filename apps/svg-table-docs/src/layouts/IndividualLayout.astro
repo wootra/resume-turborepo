@@ -1,0 +1,13 @@
+---
+import CommonLayout from './CommonLayout.astro';
+
+interface Props {
+	title: string;
+	selected: string;
+}
+
+const { title, selected } = Astro.props;
+---
+<CommonLayout title={title} selected={selected}>
+	<slot />
+</CommonLayout>

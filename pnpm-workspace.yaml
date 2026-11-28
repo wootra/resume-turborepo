@@ -1,3 +1,38 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# The svg-table packages and react-icons ship types that import 'react' without
+# declaring @types/react, so TypeScript would pick up the React 19 types used
+# elsewhere in this repo. Resolve it from whoever consumes them instead.
+packageExtensions:
+  "@shjeon0730/svg-table-core":
+    peerDependencies:
+      "@types/react": "*"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+  "@shjeon0730/svg-table-react":
+    peerDependencies:
+      "@types/react": "*"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+  "@shjeon0730/svg-table-solid":
+    peerDependencies:
+      "@types/react": "*"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+  "@shjeon0730/svg-table-vanilla":
+    peerDependencies:
+      "@types/react": "*"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+  react-icons:
+    peerDependencies:
+      "@types/react": "*"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true

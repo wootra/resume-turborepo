@@ -1,0 +1,75 @@
+import {
+	BasicDemo,
+	BasicDemoWithRadius,
+	BasicDemoJSX,
+	BasicSimpleArray,
+	BasicWithElement,
+	BasicWithProps,
+	BasicWithPropsAllowingOverflow,
+	BasicWithPropsAllowingOverflowOnlyOneCell,
+	Gaps,
+	TextPositionAdjustment,
+	Standalone,
+	// Margins,
+	// Paddings,
+} from '@repo/demo-components-react';
+import GitHubLink from '@/components/GitHubLink.astro';
+
+## Basic Demo <GitHubLink demoName="BasicDemo" is:inline />
+
+Here is a simple 3x3 table with with colSpan and rowSpan
+
+<div className='demo-container'>
+	<BasicDemo />
+</div>
+
+## Basic Demo (HTML form) <GitHubLink demoName="BasicDemoJSX" sites={["react", "solid"]} is:inline />
+
+You can do the same thing using HTML form.
+
+<div className='demo-container'>
+	<BasicDemoJSX />
+</div>
+
+
+## Just using text array makes cells <GitHubLink demoName="BasicSimpleArray" is:inline />
+
+Instead of writing all the objects, you can simply use string array to make columns.
+it will save a lot of time. Of course, you can add attributes more if you want.
+
+<div className='demo-container'>
+	<BasicSimpleArray />
+</div>
+
+## Rounded Table? No problem! <GitHubLink demoName="BasicDemoWithRadius" is:inline />
+
+Rounded table is now supported! Easily add rx,ry and it will show rounded tables!
+(React/Solid - from 3.2.0, Vanilla - from 3.1.0)
+
+<div className='demo-container'>
+	<BasicDemoWithRadius />
+</div>
+
+
+## Standalone SVG <GitHubLink demoName="Standalone" is:inline />
+
+To use the real SVG's vector drawing power, try to add `standalone` props.
+Your table will be resized depends on its container in a HTML element.
+You also can copy & paste the svg code to create a new .svg file without issue.
+if you don't use standalone prop, `xmlns="http://www.w3.org/2000/svg"` attribute will not be added,
+which causes the browser read the file as a normal XML file.
+
+<div className='demo-container'>
+	<Standalone />
+</div>
+
+
+## Gaps between columns and rows <GitHubLink demoName="Gaps" is:inline />
+
+You can easily add gaps between rows or columns.
+
+<div className='demo-container'>
+	<Gaps />
+</div>
+
+

@@ -1,0 +1,181 @@
+---
+import { withBase } from '@/utils/withBase';
+type Props = {
+	selected: string;
+}
+const selected = Astro.props.selected;
+const hash = Astro.url.hash;
+const linkOrSelected = (link: string) => selected === link || (selected+hash) === link ? {href: '#', class: 'selected'}: {href: withBase(link)};
+---
+
+<nav class='side-nav' transition:name="main-nav" transition:animate="none">
+	<ul>
+		<li><a {...linkOrSelected('/')}>Features</a></li>
+		<li><a  {...linkOrSelected('/introduction')}>Introduction</a></li>
+		{selected === '/introduction' && (<ul class="sub" transition:name="opened-nav" transition:animate="slide">
+			<li><a href='#features'>Features</a></li>
+			<li><a href='#installation'>Installation</a></li>
+			<li><a href='#note'>Note</a></li>
+			<li><a href='#contributing'>Contributing</a></li>
+			<li><a href='#license'>License</a></li>
+		</ul>)}
+		
+		<li><a {...linkOrSelected('/fine-level-control')}>Fine-Level Control</a></li>
+
+		<li><a {...linkOrSelected('/examples')}>Examples</a></li>
+		{selected.includes('/examples') && (<ul class="sub" transition:name="opened-nav" transition:animate="slide">
+			<li><a {...linkOrSelected('/examples/react')}>React Examples</a></li>
+			<li><a {...linkOrSelected('/examples/solid')}>Solid.js Examples</a></li>
+			<li><a {...linkOrSelected('/examples/vanilla')}>Vanilla Js Examples</a></li>
+		</ul>)}
+
+		<li><a {...linkOrSelected('/api-ref')}>API Reference</a></li>
+		{selected.includes('/api-ref') && (<ul class="sub" transition:name="opened-nav" transition:animate="slide">
+			<li><a {...linkOrSelected('/api-ref/svg-table-core')}>Core</a></li>
+			<li><a {...linkOrSelected('/api-ref/svg-table-react')}>React.js</a></li>
+			<li><a {...linkOrSelected('/api-ref/svg-table-solid')}>Solid.js</a></li>
+			<li><a {...linkOrSelected('/api-ref/svg-table-vanilla')}>Vanilla Js</a></li>
+		</ul>)}
+		<li><a {...linkOrSelected('/basic-usage')}>Basic Usage</a></li>
+		{selected === '/basic-usage' && (<ul class="sub" transition:name="opened-nav" transition:animate="slide">
+			<li><a href='#basic-demo'>Basic Demo</a></li>
+			<li><a href='#just-using-text-array-makes-cells'>Just using text array makes cells</a></li>
+			<li><a href='#standalone-svg'>Standalone SVG</a></li>
+			<li><a href='#gaps-between-columns-and-rows'>Gaps between columns and rows</a></li>
+		</ul>)}
+
+		<li><a {...linkOrSelected('/customizing-content')}>Customizing Contents</a></li>
+		{selected === '/customizing-content' && (<ul class="sub" transition:name="opened-nav"  transition:animate="slide">
+			<li><a href='#table-with-custom-element'>Table with custom element</a></li>
+			<li><a href='#custom-element-with-props'>Custom Elements with props</a></li>
+			<li><a href='#allow-contents-overflow'>Allow contents overflow</a></li>
+			<li><a href='#control-overflow-behavior-individually'>Control overflow behavior individually</a></li>
+			<li><a href='#text-position-adjustment'>Text position adjustment</a></li>
+			<li><a href='#outbound-labels'>outbound labels</a></li>
+			<li><a href='#background-and-text-color-change'>background and text color</a></li>
+			<li><a href='#text-override'>Text override</a></li>
+		</ul>)}
+
+		<li><a {...linkOrSelected('/custom-tables')}>Custom Tables</a></li>
+		{selected === '/custom-tables' && (<ul class="sub" transition:name="opened-nav"  transition:animate="slide">
+			<li><a href='#no-border-table'>No border table</a></li>
+			<li><a href='#table-border'>No border table</a></li>
+			<li><a href='#table-border-styles'>table border styles</a></li>
+			<li><a href='#play-with-styles-even-more'>Play with styles even more</a></li>
+		</ul>)}
+		
+		<li><a {...linkOrSelected('/advanced-usage')}>Advanced Usage</a></li>
+		{selected === '/advanced-usage' && (<ul class="sub" transition:name="opened-nav"  transition:animate="slide">
+			<li><a href='#tables-in-a-table'>Tables in a table</a></li>
+			<li><a href='#auto-aligned-embeded-tables'>Auto aligned embeded tables</a></li>
+			<li><a href='#automatic-height-adjustment'>Automatic Height Adjustment</a></li>
+		</ul>)}
+
+		<li><a  {...linkOrSelected('/responsive')}>Responsive</a></li>
+		{selected.includes('/responsive') && (<ul class="sub" transition:name="opened-nav"  transition:animate="slide">
+			<li><a {...linkOrSelected('/responsive/react')}>React Responsive Example</a></li>
+			<li><a {...linkOrSelected('/responsive/solid')}>Solid.js Responsive Example</a></li>
+			<li><a {...linkOrSelected('/responsive/vanilla')}>Vanilla JS Responsive Example</a></li>
+		</ul>)}
+		
+		<li><a {...linkOrSelected('/use-cases')}>Use Cases</a></li>
+		
+
+
+	</ul>
+	
+</nav>
+
+
+<style is:global>
+	
+	:root{
+		--side-nav-width: 16rem;
+	}
+	@media screen and (max-width: 600px) {
+		:root {
+
+			--side-nav-width: 0;
+		}
+	}
+	.side-nav {
+		z-index: 2;
+	}
+
+	.side-nav ul.sub > li {
+		padding-left: 1rem;
+	}
+	.side-nav ul {
+		list-style-type: none;
+	}
+
+	.side-nav ul.sub {
+		margin-bottom: 1rem;
+	}
+
+	.side-nav a {
+		color: var(--color-text);
+		text-decoration: none;
+	}
+	.side-nav a:active, .side-nav a:hover {
+		box-shadow: 0 2px 0 0 rgb(219, 249, 159);
+	}
+
+	.side-nav {
+		width: 250px;
+		padding: 2rem;
+		background-image: linear-gradient(to bottom, #149eca, #149cca5d);
+		position: absolute;
+		left: 0;
+		height: calc(100vh);
+		top: 100%; 
+		bottom: 0;
+		overflow-y: auto;
+	}
+	
+	@media screen and (max-width: 600px) {
+		.side-nav {
+			width: 100%;
+			height: fit-content;
+			background-image: linear-gradient(to bottom, #149eca, #149cca);
+			transform: translateY(-100%);
+			user-select: none;
+			pointer-events: none;
+			transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+			opacity: 0;
+		}
+
+		
+		:has(.side-nav.open) {
+			.side-nav-toggle {
+				background-color: transparent;
+			}
+		}
+
+		.side-nav.open {
+			transform: translateY(0);
+			user-select: all;
+			pointer-events: all;
+			opacity: 1;
+		}
+		
+	}
+	.side-nav ul {
+		list-style-type: none;
+	}
+
+	.side-nav a {
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+
+	a.selected {
+		color: rgb(219, 249, 159);
+		box-shadow: 0 2px 0 0 rgb(219, 249, 159);
+	}
+	.a.selected:not(.clickable){
+		pointer-events: none;
+		text-decoration: none;
+	}
+</style>

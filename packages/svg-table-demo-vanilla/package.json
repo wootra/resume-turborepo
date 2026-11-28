@@ -1,0 +1,41 @@
+{
+    "name": "@repo/demo-components-vanilla",
+    "version": "0.0.0",
+    "private": true,
+    "exports": {
+        ".": {
+            "default": "./dist/index.js",
+            "types": "./dist/types/index.d.ts"
+        }
+    },
+    "scripts": {
+        "build": "tsc"
+    },
+    "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "@shjeon0730/svg-table-vanilla": "3.1.3",
+        "@types/node": "^20.14.14",
+        "@types/react": "18.3.4",
+        "@types/react-dom": "^18.3.0",
+        "typescript": "^5.5.4",
+        "react": "^18",
+        "react-dom": "^18"
+    },
+    "peerDependencies": {
+        "react": "^18",
+        "react-dom": "^18",
+        "@shjeon0730/svg-table-vanilla": "3.1.3"
+    },
+    "description": "table creating library using svg using React and typescript. no specific dependency is needed other than React.",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/wootra/resume-turborepo.git"
+    },
+    "keywords": [
+        "svg",
+        "table",
+        "svg-table"
+    ],
+    "author": "Songhyeon Jun (shjeon0730@gmail.com)",
+    "license": "MIT"
+}
