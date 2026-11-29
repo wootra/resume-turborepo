@@ -10,7 +10,7 @@
 		"dev": "astro dev",
 		"dev:resume": "astro dev",
 		"start": "astro dev",
-		"build": "node scripts/copy-svg-table.mjs && astro build",
+		"build": "astro build",
 		"preview": "astro preview",
 		"astro": "astro",
 		"test": "vitest"
@@ -61,7 +61,6 @@
 		"astro": "^5.17.3",
 		"prettier": "^3.1.0",
 		"prisma": "^7.4.1",
-		"svg-table-docs": "workspace:*",
 		"tailwindcss": "^3.3.3",
 		"vite": "^7.3.1",
 		"vitest": "^1.4.0"
