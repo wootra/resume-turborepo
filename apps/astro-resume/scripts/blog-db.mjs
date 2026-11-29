@@ -11,6 +11,7 @@ import { createInterface } from 'node:readline';
 import { Writable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { connectionOptions } from '../src/server-utils/blog/connection.mjs';
 
 const rootEnv = fileURLToPath(new URL('../../../.env.local', import.meta.url));
 if (existsSync(rootEnv)) process.loadEnvFile(rootEnv);
@@ -73,7 +74,7 @@ async function setPassword(client) {
 	}
 }
 
-const client = new pg.Client({ connectionString: url.replace('sslmode=require', 'sslmode=verify-full') });
+const client = new pg.Client(connectionOptions(url));
 await client.connect();
 try {
 	if (command === 'migrate') {

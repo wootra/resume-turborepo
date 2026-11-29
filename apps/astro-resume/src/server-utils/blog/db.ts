@@ -1,4 +1,5 @@
 import pg from 'pg';
+import { connectionOptions } from './connection.mjs';
 
 let pool: pg.Pool | undefined;
 
@@ -8,7 +9,7 @@ export async function query<T extends pg.QueryResultRow = pg.QueryResultRow>(tex
 		const url = process.env.POSTGRES_URL;
 		if (!url) throw new Error('POSTGRES_URL is not set');
 		pool = new pg.Pool({
-			connectionString: url.replace('sslmode=require', 'sslmode=verify-full'),
+			...connectionOptions(url),
 			max: 3,
 			idleTimeoutMillis: 10_000,
 			connectionTimeoutMillis: 10_000,
