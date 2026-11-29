@@ -1,5 +1,5 @@
 ---
-import BlogLayout from '@/layouts/BlogLayout.astro';
+import Article from '@/components/blog/Article.astro';
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 // 1. Generate a new path for every collection entry
@@ -12,10 +12,10 @@ export async function getStaticPaths() {
 // 2. For your template, you can get the entry directly from the prop
 const { entry } = Astro.props;
 const typedEntry = entry as CollectionEntry<"blog">;
-const { title, description } = typedEntry.data;
+const { title, description, pubDate, tags } = typedEntry.data;
 const { Content } = await (entry as CollectionEntry<"blog">).render();
 ---
 
-<BlogLayout title={title} description={description}>
+<Article title={title} description={description} date={pubDate} moves={tags.map((name: string) => ({ name }))} heading={false}>
     <Content />
-</BlogLayout>
+</Article>

@@ -1,40 +1,77 @@
 ---
-import BlogLayout from '@/layouts/BlogLayout.astro';
-import BlogWrapper from '@/layouts/sublayouts/BlogWrapper.astro';
-import { getCollection } from 'astro:content';
-import type { CollectionEntry } from 'astro:content';
-import blogSchema from '@/schema/blogSchema';
-import "ag-grid-community/styles/ag-grid.css"; // Mandatory CSS required by the Data Grid
-import "ag-grid-community/styles/ag-theme-quartz.css"; 
-import { AgGridReact } from 'ag-grid-react';
+import CardLayout from '@/layouts/CardLayout.astro';
+import CreatureSprite from '@/components/cards/CreatureSprite.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import { filePosts } from '@/components/blog/files';
+import type { PostSummary } from '@/components/blog/types';
+import { currentWriter } from '@/server-utils/blog/auth';
+import { listPosts } from '@/server-utils/blog/posts';
+import '@/components/blog/blog.css';
 
-// Get all entries from a collection.
-// Requires the name of the collection as an argument.
-// Example: retrieve `src/content/blog/**`
-const blogEntries = await getCollection('blog');
-const parsedEntries = blogEntries.map((entry:any) => {
-  return {
-    ...entry,
-    data: blogSchema.parse(entry.data),
-  };
-});
+export const prerender = false;
 
-
-export const prerender = true;
-
+let writer: string | undefined;
+let stored: PostSummary[] = [];
+let failed = false;
+try {
+	writer = await currentWriter(Astro.cookies);
+	stored = (await listPosts(Boolean(writer))).map(post => ({
+		href: `/blog/post/${encodeURIComponent(post.slug)}`,
+		title: post.title,
+		date: post.published_at ?? post.created_at,
+		type: post.type,
+		moves: post.moves,
+		cover: post.cover ?? undefined,
+		draft: !post.published,
+		editHref: writer ? `/blog/write?id=${post.id}` : undefined,
+	}));
+} catch (error) {
+	// the file based posts are still shown without a database
+	console.error(error);
+	failed = true;
+}
+const posts = [...stored, ...(await filePosts())].sort((a, b) => b.date.getTime() - a.date.getTime());
+// the page depends on who is looking
+Astro.response.headers.set('cache-control', 'private, no-store');
 ---
-<BlogLayout title="blog" description='blog of Songhyeon Jun'>
-    <ul class="blog-list">
 
-    {parsedEntries.map(({data, slug}: CollectionEntry<"blog">) => (
-        <BlogWrapper {...data} slug={slug} />
-      ))}
-    </ul>
-</BlogLayout>
+<CardLayout title="Blog · Songhyeon Jun" description="Blog of Songhyeon Jun">
+	<CreatureSprite />
+	<main class="blog">
+		<div class="blog-head">
+			<h1>Blog</h1>
+			<div>
+				{
+					writer ? (
+						<>
+							<a class="btn primary" href="/blog/write">+ New post</a>
+							<button type="button" class="btn" data-logout>
+								Log out
+							</button>
+						</>
+					) : (
+						<a class="btn" href="/blog/login" rel="nofollow">
+							Log in
+						</a>
+					)
+				}
+			</div>
+		</div>
+		{failed && <p class="notice">Some posts cannot be loaded right now.</p>}
+		<ul class="post-list">
+			{posts.map(post => <PostCard post={post} />)}
+		</ul>
+		{posts.length === 0 && <p>No posts yet.</p>}
+	</main>
+</CardLayout>
 
-<style>
-    .blog-list {
-        display: grid;
-        grid-template-columns: auto ;
-    }
-</style>
+<script>
+	import { send } from '@/components/blog/client';
+
+	document.addEventListener('astro:page-load', () => {
+		document.querySelector('[data-logout]')?.addEventListener('click', async () => {
+			await send('/blog/api/logout', {});
+			location.reload();
+		});
+	});
+</script>

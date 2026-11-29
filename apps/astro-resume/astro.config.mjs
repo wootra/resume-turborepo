@@ -9,6 +9,12 @@ import mdx from '@astrojs/mdx';
 // import image from '@astrojs/image';
 import vercel from '@astrojs/vercel';
 import icon from 'astro-icon';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+// local development: server code reads the database address from the repository's .env.local
+const rootEnv = fileURLToPath(new URL('../../.env.local', import.meta.url));
+if (existsSync(rootEnv)) process.loadEnvFile(rootEnv);
 
 // https://astro.build/config
 export default defineConfig({

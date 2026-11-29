@@ -1,0 +1,46 @@
+---
+import CardLayout from '@/layouts/CardLayout.astro';
+import { currentWriter } from '@/server-utils/blog/auth';
+import '@/components/blog/blog.css';
+
+export const prerender = false;
+
+if (await currentWriter(Astro.cookies)) return Astro.redirect('/blog');
+---
+
+<CardLayout title="Log in · Blog" description="Writer login" hidden>
+	<form class="panel narrow" id="login" method="post">
+		<h1>Writer login</h1>
+		<label class="field">Email <input name="email" type="email" autocomplete="username" required /></label>
+		<label class="field">
+			Password <input name="password" type="password" autocomplete="current-password" maxlength="200" required />
+		</label>
+		<p class="form-message" role="alert"></p>
+		<button class="btn primary" type="submit" disabled>Log in</button>
+	</form>
+</CardLayout>
+
+<script>
+	import { send } from '@/components/blog/client';
+
+	document.addEventListener('astro:page-load', () => {
+		const form = document.querySelector<HTMLFormElement>('#login');
+		if (!form) return;
+		const button = form.querySelector('button')!;
+		const message = form.querySelector('.form-message')!;
+		// enabled only now, so the password is never submitted as a plain form
+		button.disabled = false;
+		form.addEventListener('submit', async event => {
+			event.preventDefault();
+			button.disabled = true;
+			message.textContent = '';
+			try {
+				await send('/blog/api/login', Object.fromEntries(new FormData(form)));
+				location.assign('/blog');
+			} catch (error) {
+				message.textContent = (error as Error).message;
+				button.disabled = false;
+			}
+		});
+	});
+</script>

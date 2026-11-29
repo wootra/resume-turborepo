@@ -1,0 +1,45 @@
+---
+import CardLayout from '@/layouts/CardLayout.astro';
+import type { PostMove } from './types';
+import './blog.css';
+// Supports weights 300-900
+import '@fontsource-variable/rubik';
+
+interface Props {
+	title: string;
+	description: string;
+	date: Date;
+	moves: PostMove[];
+	/** false when the content starts with its own heading */
+	heading?: boolean;
+	editHref?: string;
+	hidden?: boolean;
+}
+const { title, description, date, moves, heading = true, editHref, hidden } = Astro.props;
+---
+
+<CardLayout title={`${title} · Songhyeon Jun`} description={description} hidden={hidden}>
+	<article class="panel">
+		<div class="toolbar">
+			<a class="btn" href="/blog">← Blog</a>
+			{editHref && <a class="btn end" href={editHref}>Edit ✎</a>}
+		</div>
+		{heading && <h1>{title}</h1>}
+		<time datetime={date.toISOString()}>
+			{date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'America/Chicago' })}
+		</time>
+		<ul class="chips" aria-label="Technologies">
+			{
+				moves.map(move => (
+					<li>
+						{move.name}
+						{move.power && <b>{move.power}</b>}
+					</li>
+				))
+			}
+		</ul>
+		<div class="prose-post">
+			<slot />
+		</div>
+	</article>
+</CardLayout>
