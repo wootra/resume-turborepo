@@ -1,0 +1,207 @@
+---
+import DreamBackground from './DreamBackground.astro';
+
+/** Edit the home page content here. */
+const roles = [
+	{ name: 'Dad of two', note: 'The most important quest', color: '#fbbf24' },
+	{ name: 'Team Lead', note: 'Principal Engineer of 2UFi at NBH Bank', color: '#38bdf8' },
+	{ name: 'Solo Entrepreneur', note: 'Building my own products', color: '#f472b6' },
+];
+
+---
+
+<DreamBackground />
+<main>
+	<article class="trainer">
+		<header>
+			<h1>Songhyeon Jun</h1>
+			<p><small>SINCE</small>2011</p>
+		</header>
+		<img
+			src="/images/profile/song.webp"
+			width="560"
+			height="560"
+			alt="Portrait of Songhyeon Jun"
+			fetchpriority="high"
+		/>
+		<p class="summary">
+			Software engineer who has built defense, aerospace, financial and AI products. A dad of two, a team lead at
+			work and a solo entrepreneur, <strong>struggling hard to be good at all of them.</strong>
+		</p>
+		<ul>
+			{
+				roles.map(role => (
+					<li style={`--type:${role.color}`}>
+						<span class="orb" aria-hidden="true" />
+						<span>
+							<b>{role.name}</b>
+							<small>{role.note}</small>
+						</span>
+						<em aria-hidden="true">∞</em>
+					</li>
+				))
+			}
+		</ul>
+	</article>
+
+	<p class="actions">
+		<a class="primary" href="/portfolio">Open my card deck →</a>
+		<a href="https://github.com/wootra" target="_blank" rel="noopener noreferrer">GitHub</a>
+	</p>
+</main>
+
+<style>
+	main {
+		position: relative;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		padding: 14px 16px 18px;
+		overflow: hidden;
+		overflow: clip;
+	}
+	.trainer {
+		--w: max(280px, min(390px, 92vw, calc((100svh - 130px) * 0.6)));
+		position: relative;
+		width: var(--w);
+		/* text scales with the card */
+		font-size: calc(var(--w) / 23);
+		display: flex;
+		flex-direction: column;
+		gap: 0.65em;
+		padding: 0.9em;
+		border: 0.4em solid transparent;
+		border-radius: 20px;
+		background:
+			linear-gradient(165deg, #2b2a63, #0d0f20 65%) padding-box,
+			linear-gradient(145deg, #fff, #a78bfa 25%, #38bdf8 50%, #f472b6 75%, #fbbf24) border-box;
+		box-shadow:
+			0 0 2em #8b5cf699,
+			0 0 6em #38bdf84d,
+			0 1.5em 3em #000a;
+		animation: arrive 0.8s cubic-bezier(0.2, 1.2, 0.35, 1) both;
+	}
+	header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5em;
+	}
+	h1 {
+		margin: 0;
+		font-size: 1.4em;
+		font-weight: 900;
+	}
+	header p {
+		margin: 0;
+		font-size: 1.3em;
+		font-weight: 900;
+		color: #c4b5fd;
+	}
+	header small {
+		margin-right: 0.25em;
+		font-size: 0.5em;
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		object-position: 50% 25%;
+		border: 0.2em solid #c4b5fd99;
+		border-radius: 0.6em;
+	}
+	.summary {
+		margin: 0;
+		font-size: 0.88em;
+		line-height: 1.45;
+		color: #dbe2f4;
+	}
+	.summary strong {
+		color: #fde68a;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		display: flex;
+		align-items: center;
+		gap: 0.7em;
+		padding: 0.4em 0;
+		border-top: 1px solid #ffffff22;
+		line-height: 1.2;
+	}
+	li > span:nth-child(2) {
+		flex: 1;
+	}
+	li b {
+		display: block;
+		font-size: 0.95em;
+	}
+	li small {
+		font-size: 0.72em;
+		color: #aab4d4;
+	}
+	li em {
+		font-size: 1.5em;
+		font-style: normal;
+		font-weight: 900;
+		color: var(--type);
+	}
+	.orb {
+		width: 1.1em;
+		height: 1.1em;
+		border-radius: 50%;
+		background: radial-gradient(circle at 35% 30%, #fff, var(--type) 55%, #0006);
+	}
+	.actions {
+		position: relative;
+		display: flex;
+		gap: 10px;
+		margin: 0;
+	}
+	.actions a {
+		padding: 10px 18px;
+		font-size: 0.9rem;
+		font-weight: 800;
+		border: 1px solid #ffffff40;
+		border-radius: 2em;
+		background: #ffffff12;
+		transition: transform 0.2s;
+	}
+	.actions a:hover {
+		transform: translateY(-2px);
+	}
+	.actions .primary {
+		color: #0b0d1c;
+		background: linear-gradient(90deg, #c4b5fd, #7dd3fc);
+		box-shadow: 0 0 22px #8b5cf680;
+	}
+	@media (max-height: 720px) {
+		/* short screens: a shorter photo keeps everything on one page */
+		.trainer {
+			--w: max(280px, min(390px, 92vw, calc((100svh - 140px) * 0.66)));
+		}
+		img {
+			aspect-ratio: 2 / 1;
+			object-position: 50% 30%;
+		}
+	}
+	@keyframes arrive {
+		from {
+			opacity: 0;
+			transform: perspective(900px) rotateY(-70deg) scale(0.8);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.trainer {
+			animation: none;
+		}
+	}
+</style>

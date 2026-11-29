@@ -1,0 +1,105 @@
+---
+import Creature from './Creature.astro';
+import { elements, type CardData } from './types';
+
+interface Props {
+	card: CardData;
+}
+const { card } = Astro.props;
+const { id, title, year, type, summary, moves, origin, details, role, devTools, links = [], current } = card;
+const { images = [], imagePosition = 'center top' } = card;
+const element = elements[type];
+const creature = card.creature ?? element.creature;
+const hasBack = Boolean(details || role || devTools);
+const external = (href: string) =>
+	href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : { 'data-astro-reload': true };
+---
+
+<li class="slot" id={id} data-title={title} style={`--type:${element.color}`}>
+	<article class="card" tabindex="0" aria-label={`${title}, ${year}`}>
+		<div class="flipper">
+			<div class="face front">
+				<header>
+					<h2>{title}</h2>
+					<p class="year"><small>YR</small>{year}</p>
+				</header>
+				<div class:list={['art', { shots: images.length > 0, cycle: images.length > 1 }]}>
+					{
+						images.length ? (
+							images.map((name, index) => (
+								<img
+									src={`/images/thumbs/${name}.webp`}
+									alt={`${title} screenshot${images.length > 1 ? ` ${index + 1}` : ''}`}
+									style={`object-position:${imagePosition}`}
+									loading="lazy"
+									decoding="async"
+									draggable="false"
+								/>
+							))
+						) : (
+							<Creature name={creature} class="creature" />
+						)
+					}
+					{current && <span class="badge">NOW</span>}
+				</div>
+				<p class="strip"><span class="orb"></span>{element.label} type · {origin}</p>
+				<p class="summary">{summary}</p>
+				<ul class="moves" aria-label="Technologies">
+					{
+						moves.slice(0, 4).map(move => (
+							<li style={`--power:${move.power}%`}>
+								<span class="orb" aria-hidden="true" />
+								<span class="move-name">{move.name}</span>
+								<b>{move.power}</b>
+							</li>
+						))
+					}
+				</ul>
+				<footer>
+					{links.map(link => (
+						<a href={link.href} {...external(link.href)}>
+							{link.label}
+						</a>
+					))}
+					{
+						hasBack && (
+							<button type="button" class="flip">
+								Details ⟳
+							</button>
+						)
+					}
+				</footer>
+				<span class="shine" aria-hidden="true"></span>
+			</div>
+			{
+				hasBack && (
+					<div class="face back" inert>
+						<h3>{title}</h3>
+						<div class="scroll">
+							{details && <p>{details}</p>}
+							{role && (
+								<>
+									<h4>My role</h4>
+									<p>{role}</p>
+								</>
+							)}
+							<h4>Technologies</h4>
+							<p>{moves.map(move => move.name).join(', ')}</p>
+							{devTools && (
+								<>
+									<h4>Dev tools</h4>
+									<p>{devTools}</p>
+								</>
+							)}
+						</div>
+						<footer>
+							<button type="button" class="flip">
+								⟲ Back
+							</button>
+						</footer>
+					</div>
+				)
+			}
+		</div>
+	</article>
+</li>

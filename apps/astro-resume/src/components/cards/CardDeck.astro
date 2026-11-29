@@ -1,0 +1,31 @@
+---
+import Card from './Card.astro';
+import CreatureSprite from './CreatureSprite.astro';
+import type { CardData } from './types';
+import './card.css';
+
+interface Props {
+	cards: CardData[];
+	label: string;
+}
+const { cards, label } = Astro.props;
+---
+
+<CreatureSprite />
+<section class="deck" data-deck aria-roledescription="carousel" aria-label={label}>
+	<ul class="stage">
+		{cards.map(card => <Card card={card} />)}
+	</ul>
+	<div class="controls">
+		<p data-status aria-live="polite"></p>
+		<div class="bar">
+			<button type="button" data-prev aria-label="Previous card">‹</button>
+			<input type="range" min="0" max={cards.length - 1} value="0" aria-label="Choose a card" />
+			<button type="button" data-next aria-label="Next card">›</button>
+		</div>
+	</div>
+</section>
+
+<script>
+	import './deck';
+</script>

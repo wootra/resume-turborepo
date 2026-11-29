@@ -1,0 +1,99 @@
+---
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+	title: string;
+	description: string;
+	/** keeps the page out of search engines */
+	hidden?: boolean;
+}
+const { title, description, hidden = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+	{ href: '/', label: 'Home' },
+	{ href: '/portfolio', label: 'Portfolio' },
+	{ href: '/apps', label: 'Apps' },
+	{ href: '/resume', label: 'Resume' },
+	{ href: '/blog', label: 'Blog' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		{hidden && <meta name="robots" content="noindex" />}
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<ClientRouter />
+	</head>
+	<body class="card-page">
+		<nav aria-label="Main">
+			{
+				nav.map(({ href, label }) => (
+					<a href={href} aria-current={path === href || (href !== '/' && path.startsWith(`${href}/`)) ? 'page' : undefined}>
+						{label}
+					</a>
+				))
+			}
+		</nav>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	html {
+		background: #070814;
+		color-scheme: dark;
+	}
+	body.card-page {
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+		min-height: 100svh;
+		margin: 0;
+		color: #f8fafc;
+		font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+		background:
+			radial-gradient(1px 1px at 20% 30%, #fff9, transparent) 0 0 / 190px 190px,
+			radial-gradient(1.5px 1.5px at 70% 65%, #fff6, transparent) 0 0 / 270px 270px,
+			radial-gradient(ellipse at 15% 0%, #312e8180, transparent 55%),
+			radial-gradient(ellipse at 90% 100%, #7e22ce55, transparent 55%), #070814;
+	}
+	.card-page > nav {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 4px;
+		padding: 10px 8px 0;
+	}
+	.card-page > nav a {
+		padding: 6px 12px;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: #c7d2fe;
+		border-radius: 2em;
+		transition: background 0.2s;
+	}
+	.card-page > nav a:hover {
+		background: #ffffff1a;
+	}
+	@media (max-width: 420px) {
+		.card-page > nav a {
+			padding: 6px 9px;
+			font-size: 0.78rem;
+		}
+	}
+	.card-page > nav a[aria-current='page'] {
+		color: #0b0d1c;
+		background: #c7d2fe;
+	}
+</style>
