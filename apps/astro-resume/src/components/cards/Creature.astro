@@ -1,0 +1,13 @@
+---
+import type { CreatureName } from './types';
+
+interface Props {
+	name: CreatureName;
+	class?: string;
+}
+const { name, class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 200 160" aria-hidden="true" focusable="false">
+	<use href={`#cr-${name}`}></use>
+</svg>

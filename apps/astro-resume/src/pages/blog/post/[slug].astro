@@ -1,0 +1,25 @@
+---
+import Article from '@/components/blog/Article.astro';
+import { currentWriter } from '@/server-utils/blog/auth';
+import { renderMarkdown } from '@/server-utils/blog/markdown';
+import { findBySlug } from '@/server-utils/blog/posts';
+
+export const prerender = false;
+
+const writer = await currentWriter(Astro.cookies);
+const post = await findBySlug(Astro.params.slug!.normalize('NFC'));
+if (!post || (!post.published && !writer)) return new Response('Not found', { status: 404 });
+const html = renderMarkdown(post.body);
+const description = post.body.replace(/!\[[^\]]*\]\([^)]*\)|<[^>]+>|[#>*_`\[\]]/g, '').trim().slice(0, 150);
+Astro.response.headers.set('cache-control', 'private, no-store');
+---
+
+<Article
+	title={post.title}
+	description={description}
+	date={post.published_at ?? post.created_at}
+	moves={post.moves}
+	editHref={writer ? `/blog/write?id=${post.id}` : undefined}
+	hidden={!post.published}>
+	<Fragment set:html={html} />
+</Article>

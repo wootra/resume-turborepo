@@ -1,0 +1,31 @@
+---
+import { portfolios } from '@/components/portfolio/consts';
+
+/** the first screenshot of every portfolio card */
+const images = portfolios.flatMap(card => (card.images ? [`/images/thumbs/${card.images[0]}.webp`] : []));
+---
+
+<canvas data-dream data-images={JSON.stringify(images)} aria-hidden="true"></canvas>
+
+<style>
+	canvas {
+		position: fixed;
+		/* taller than the small viewport, so a collapsing mobile address bar leaves no gap */
+		top: 0;
+		left: 0;
+		width: 100vw;
+		height: 100vh;
+		height: 100lvh;
+		z-index: -1;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 1.8s;
+	}
+	canvas.is-ready {
+		opacity: 1;
+	}
+</style>
+
+<script>
+	import './dream';
+</script>

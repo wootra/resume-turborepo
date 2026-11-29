@@ -1,0 +1,76 @@
+---
+import CardLayout from '@/layouts/CardLayout.astro';
+import { elements } from '@/components/cards/types';
+import { currentWriter } from '@/server-utils/blog/auth';
+import { findById } from '@/server-utils/blog/posts';
+import '@/components/blog/blog.css';
+
+export const prerender = false;
+
+if (!(await currentWriter(Astro.cookies))) return Astro.redirect('/blog/login');
+const id = Astro.url.searchParams.get('id');
+const post = id ? await findById(Number(id)) : undefined;
+if (id && !post) return new Response('Not found', { status: 404 });
+Astro.response.headers.set('cache-control', 'private, no-store');
+const moves = post?.moves.length ? post.moves : [{ name: '', power: 70 }];
+---
+
+<CardLayout title={`${post ? 'Edit' : 'New'} post · Blog`} description="Blog editor" hidden>
+	<form class="panel" id="editor" data-id={post?.id}>
+		<div class="toolbar">
+			<a class="btn" href="/blog">← Blog</a>
+			<h1>{post ? 'Edit post' : 'New post'}</h1>
+		</div>
+		<label class="field">Title <input name="title" maxlength="150" required value={post?.title} /></label>
+		<label class="field">
+			Type (card colour)
+			<select name="type">
+				{
+					Object.entries(elements).map(([key, element]) => (
+						<option value={key} selected={key === (post?.type ?? 'web')}>
+							{element.label}
+						</option>
+					))
+				}
+			</select>
+		</label>
+		<fieldset class="field">
+			<legend>Technologies and power (the first 4 appear on the card)</legend>
+			<div data-moves>
+				{
+					moves.map(move => (
+						<div class="move-row">
+							<input data-name maxlength="40" placeholder="e.g. React" aria-label="Technology" value={move.name} />
+							<input data-power type="range" min="10" max="100" step="10" aria-label="Power" value={move.power} />
+							<output>{move.power}</output>
+							<button type="button" class="btn" data-remove aria-label="Remove technology">
+								✕
+							</button>
+						</div>
+					))
+				}
+			</div>
+			<div><button type="button" class="btn" data-add>+ Add technology</button></div>
+		</fieldset>
+		<div class="toolbar">
+			<button type="button" class="btn" data-image>🖼 Add image</button>
+			<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
+			<button type="button" class="btn end" data-preview aria-pressed="false">Preview</button>
+		</div>
+		<label class="field">
+			Content (Markdown · paste or drop images here · the first image becomes the card picture)
+			<textarea name="body">{post?.body}</textarea>
+		</label>
+		<div class="prose-post" data-preview-area hidden></div>
+		<p class="form-message" role="alert"></p>
+		<div class="toolbar">
+			{post && <button type="button" class="btn danger" data-delete>Delete</button>}
+			<button type="submit" class="btn end" value="draft">{post?.published ? 'Unpublish' : 'Save draft'}</button>
+			<button type="submit" class="btn primary" value="publish">{post?.published ? 'Update' : 'Publish'}</button>
+		</div>
+	</form>
+</CardLayout>
+
+<script>
+	import '@/components/blog/editor';
+</script>

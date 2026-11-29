@@ -1,0 +1,54 @@
+---
+import Creature from '@/components/cards/Creature.astro';
+import { elements } from '@/components/cards/types';
+import type { PostSummary } from './types';
+
+interface Props {
+	post: PostSummary;
+}
+const { href, title, date, type, moves, cover, draft, editHref } = Astro.props.post;
+const element = elements[type];
+// uploaded images have a small version for cards
+const image = cover?.startsWith('/blog/images/') ? `${cover}?size=thumb` : cover;
+const extra = moves.length - 4;
+---
+
+<li class="post-card" style={`--type:${element.color}`}>
+	<article>
+		<header>
+			<h2><a href={href}>{title}</a></h2>
+			<p class="year"><small>YR</small>{date.getUTCFullYear()}</p>
+		</header>
+		<div class="art">
+			{
+				image ? (
+					<img src={image} alt="" loading="lazy" decoding="async" />
+				) : (
+					<Creature name={element.creature} class="creature" />
+				)
+			}
+			{draft && <span class="badge">DRAFT</span>}
+		</div>
+		<p class="strip">
+			<span class="orb"></span>{element.label} type ·
+			<time datetime={date.toISOString()}>
+				{date.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'America/Chicago' })}
+			</time>
+		</p>
+		<ul aria-label="Technologies">
+			{
+				moves.slice(0, 4).map(move => (
+					<li style={`--power:${move.power ?? 0}%`}>
+						<span class="orb" aria-hidden="true" />
+						<span class="name">{move.name}</span>
+						{move.power && <b>{move.power}</b>}
+					</li>
+				))
+			}
+		</ul>
+		<footer>
+			{extra > 0 && <span>+{extra} more</span>}
+			{editHref && <a class="edit" href={editHref}>Edit ✎</a>}
+		</footer>
+	</article>
+</li>

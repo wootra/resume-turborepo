@@ -1,229 +1,333 @@
-import { twMerge } from 'tailwind-merge';
+import type { CardData, Move } from '@/components/cards/types';
 
-export const colorThemes = [
-	[
-		twMerge('from-slate-700/70 to-slate-500/50'),
-		twMerge('bg-slate-200/50'),
-		twMerge('to-slate-700/50 from-slate-500/30'),
-	],
-	[twMerge('from-red-700/70 to-red-500/50'), twMerge('bg-red-200/50'), twMerge('to-red-700/50 from-red-500/30')],
-	[twMerge('from-cyan-700/70 to-cyan-500/50'), twMerge('bg-cyan-200/50'), twMerge('to-cyan-700/50 from-cyan-500/30')],
-	[twMerge('from-lime-700/70 to-lime-500/50'), twMerge('bg-lime-200/50'), twMerge('to-lime-700/50 from-lime-500/30')],
-];
+/** moves('React', 90, 'SVG', 60) style helper */
+const moves = (...list: [string, number][]): Move[] => list.map(([name, power]) => ({ name, power }));
+const github = (href: string) => ({ label: 'GitHub', href });
+const npm = (href: string) => ({ label: 'npm', href });
+const visit = (href: string) => ({ label: 'Visit', href });
 
-export const bgThemes = ['gray', 'rgb(206, 157, 199)', 'rgb(166, 173, 188)', 'rgb(174, 161, 19)'];
+const floatingMonk = 'Floating Monk';
+const dfa = 'Dimensional · 2022–2024';
+const usaa = 'USAA · 2018–2022';
+const eonic = 'Eonic Korea · 2016–2018';
+const rtw = 'Realtimewave · 2011–2016';
 
-export const portfolios = [
+/** Cards are shown in this order (newest first). */
+export const portfolios: CardData[] = [
+	{
+		id: '2ufi',
+		title: '2UFi',
+		year: 2026,
+		type: 'architecture',
+		current: true,
+		origin: 'NBH Bank · now',
+		images: ['2ufi'],
+		imagePosition: 'center 90%',
+		summary: 'Digital business banking for small businesses: checking, savings, debit cards, payments and loans.',
+		moves: moves(['Architecture', 100], ['Security', 90], ['Web / Mobile Best Practices', 90], ['AI-first Workflow', 80]),
+		role: 'Principal Engineer',
+		details:
+			'2UFi is a digital business banking service for US small businesses, with web and mobile apps for business checking and savings, Visa debit cards, ACH, wires, bill pay and SBA loans. I define its architecture, security practices and web/mobile best practices, and design an AI-centered work process for the team.',
+		links: [visit('https://2ufi.com')],
+	},
+	{
+		id: 'my-smart-translator',
+		title: 'My Smart Translator',
+		year: 2026,
+		type: 'ai',
+		images: ['my-smart-translator'],
+		origin: floatingMonk,
+		summary: 'Translate in the browser with a local model, or with your own cloud-model key.',
+		moves: moves(['TypeScript', 90], ['WebExtension API', 80], ['Ollama', 70], ['OpenAI API', 60]),
+		role: 'Lead Architect of Floating Monk',
+		details:
+			'Local mode keeps translation data on your device, while cloud mode sends requests to the provider you choose. Context-aware translation preserves tone, idiom and formatting.',
+		links: [
+			visit(
+				'https://chromewebstore.google.com/detail/my-smart-translator/ojijajaagmgmpccfcekeefamlojnobjm'
+			),
+		],
+	},
+	{
+		id: 'plumber-search',
+		title: 'Plumber-search',
+		year: 2026,
+		type: 'data',
+		origin: floatingMonk,
+		images: ['plumber-search'],
+		imagePosition: 'center 22%',
+		summary: 'Verify plumber licenses across 33 states instantly.',
+		moves: moves(['Python / FastAPI', 90], ['PostgreSQL', 80], ['OpenAI API', 70], ['React', 60]),
+		role: 'Lead Architect of Floating Monk',
+		details:
+			'Powered by automated web crawling and an AI harness that keeps license data accurate and up to date. The harness validates and normalizes inconsistent license record formats.',
+		links: [visit('https://plumber-search.floating-monk.org/')],
+	},
+	{
+		id: 'dream-reader',
+		title: 'Dream Reader',
+		year: 2025,
+		type: 'mobile',
+		current: true,
+		origin: floatingMonk,
+		images: ['dream-reader'],
+		imagePosition: '55% center',
+		summary: 'Tell the app your dream and receive AI-generated insights.',
+		moves: moves(['React Native', 90], ['Expo', 80], ['Node.js', 70], ['OpenAI API', 70]),
+		role: 'Lead Architect of Floating Monk',
+		details:
+			'Rooted in the belief that dreams are a window into the subconscious mind. Currently in development.',
+	},
 	{
 		id: 'container-break-points',
 		title: 'container-break-points',
-		github: 'https://github.com/wootra/container-break-points',
-		gitlab: '',
-		npm: 'https://www.npmjs.com/package/container-breakpoints-react',
-		techStacks: 'Typescript, React.js(Context, Ref, State, Memo), Javascript(CustomEvent)',
-		desc: `break point manager that is highly optimized using CustomEvent and React.js. It minimized updating rendering like state managers (i.e. Jotai, Redux, etc.). It is perfect to manage container query with javascript. It also fully support custom typing using type inferring system to help programming.`,
-		myRole: 'A-Z',
-		href: 'https://www.npmjs.com/package/container-breakpoints-react',
-		src: '/images/app-screenshots/container-breakpoints-react.png',
+		year: 2024,
+		type: 'library',
+		images: ['container-breakpoints-react'],
+		origin: 'Open source',
+		summary: 'A highly optimized break point manager for container queries in React.',
+		moves: moves(['TypeScript', 90], ['React Context / Ref', 80], ['CustomEvent', 70]),
+		role: 'A to Z',
+		details:
+			'Built on CustomEvent and React. It minimizes re-rendering like state managers (Jotai, Redux) do, and supports custom typing through type inference.',
+		links: [
+			github('https://github.com/wootra/container-break-points'),
+			npm('https://www.npmjs.com/package/container-breakpoints-react'),
+		],
 	},
 	{
 		id: 'svg-table',
-		title: '@shjeon0730/svg-table',
-		github: 'https://github.com/wootra/svg-table/tree/main/apps/docs',
-		gitlab: '',
-		npm: 'https://www.npmjs.com/package/@shjeon0730/svg-table',
-		techStacks: 'Typescript, Astro.js(SSG, SSR, SPA), React.js, SVG, Rollup, Typescript, TurboRepo',
-		desc: `An opensource project for SVG table. I motivated a work that needed to convert HTML table to SVG talbe image. 
-        I realized that it is not that easy and time consuming, and if this kind of librar exists, it would be very easy.`,
-		myRole: 'A-Z',
-		href: 'https://svg-table.vercel.app/',
-		src: '/images/app-screenshots/svg-table.png',
+		title: 'svg-table',
+		year: 2024,
+		type: 'library',
+		images: ['svg-table'],
+		origin: 'Open source · @shjeon0730',
+		summary: 'Turn table data into an SVG table image without the tedious work.',
+		moves: moves(['TypeScript', 90], ['SVG', 90], ['React', 60], ['Turborepo / Rollup', 50]),
+		role: 'A to Z',
+		details:
+			'Motivated by a task that needed to convert an HTML table into an SVG table image. It was harder and slower than expected, so I made a library that makes it easy.',
+		links: [
+			visit('https://svg-table.sh-jun.com'),
+			github('https://github.com/wootra/svg-table'),
+			npm('https://www.npmjs.com/package/@shjeon0730/svg-table'),
+		],
+	},
+	{
+		id: 'san-antonio-korean-school',
+		title: 'SA Korean School',
+		year: 2024,
+		type: 'web',
+		images: ['sakr-home'],
+		origin: 'San Antonio Korean School',
+		summary: 'New school homepage with content managed in Google Sheets and online payment.',
+		moves: moves(['Next.js 14', 90], ['Tailwind / shadcn', 70], ['Stripe', 70], ['Google Sheet API', 60]),
+		role: 'Design / Architecture / Implementation / Testing',
+		details:
+			'SSG-first pages using the Google Sheets API for content updates, a fully server-generated navigation system, and a payment system using the Stripe API.',
+		links: [visit('https://sa-korean-school.vercel.app'), github('https://github.com/wootra/sa-korean-school')],
 	},
 	{
 		id: 'sh-jun-dot-com',
 		title: 'sh-jun.com',
-		github: 'https://github.com/wootra/resume-turborepo/tree/main/apps/astro-resume',
-		gitlab: '',
-		npm: '',
-		techStacks:
-			'Astro.js(SSG, SSR, SPA), React.js, Solid.js, TailwindCSS, CSS, Prisma, Typescript, TurboRepo, PDFMake',
-		desc: `My Homepage that introduces my portfolio, Resume, and personal projects.
-        Astro.js is the base application living in Turborepo to pull all the custom components 
-        managed in the other folders in turborepo. 
-        Highly optimized using Astro's latest functionality.
-        Using both Solid.js and React.js, It supports mutlipel framework to show off
-        multiple projects. `,
-		myRole: 'A-Z',
-		href: 'https://github.com/wootra/resume-turborepo',
-		src: '/images/app-screenshots/sh-jun.com.png',
-	},
-	{
-		id: 'san-antonio-korean-school',
-		title: 'San Antonio Korean School Homepage',
-		github: 'https://github.com/wootra/sa-korean-school',
-		gitlab: '',
-		npm: '',
-		techStacks: 'Next.js 14(app router), Tailwindcss, shadcn/ui, Stripe, Google Sheet API',
-		desc: ` San Antonio Korean School wanted to improve existing homepage.
-        Implemented SSG first pages using Google Sheets API for the contents update.
-        Full server side generated Navigation system, payment system using stripe API.`,
-		myRole: 'A-Z, Design / Architecture / Implementation / Testing ',
-		href: 'https://sa-korean-school.vercel.app',
-		src: '/images/app-screenshots/sakr-home.png',
+		year: 2023,
+		type: 'web',
+		images: ['sh-jun.com'],
+		creature: 'lumoth',
+		origin: 'Personal',
+		summary: 'This site: portfolio, resume and personal projects in one Turborepo.',
+		moves: moves(['Astro', 90], ['React / Solid', 70], ['Tailwind CSS', 70], ['PDFMake', 50]),
+		role: 'A to Z',
+		details:
+			'Astro is the base application inside a Turborepo, pulling in custom components from the other packages. It mixes multiple UI frameworks to show off multiple projects.',
+		links: [github('https://github.com/wootra/resume-turborepo/tree/main/apps/astro-resume')],
 	},
 	{
 		id: 'dimensional-fund-center',
-		title: 'Dimensional Fund Center / Model Center / SMA Center',
-		techStacks: 'React.js 16~18, React Router 5, D3, PDFMake, Express.js, Sitecore-CMS, Jotai 1/2',
-		devTechStacks: 'Vite, Jest, RTL, Playwright, Docker, Bitbucket/Github, Jenkins',
-		desc: 'For the fund advisors, DFA offers multiple ways of analyzation and visualization.',
-		myRole: `Development/Debug/Testing over Fund Center & Model Center & SMA Center.
-        Leading Unit/e2e/Manual testing process / Code Review
-        Optimizations on performance, readability, management`,
-		href: 'https://www.dimensional.com/us-en/funds/dcor/us-core-equity-1-etf',
-		src: '/images/app-screenshots/fund-center.png',
+		title: 'Fund / Model / SMA Center',
+		year: 2022,
+		type: 'data',
+		images: ['fund-center'],
+		creature: 'pipwing',
+		origin: dfa,
+		summary: 'Fund analysis and visualization tools for financial advisors.',
+		moves: moves(['React 16–18', 100], ['Jotai 1 / 2', 80], ['D3 / PDFMake', 70], ['Playwright', 70]),
+		role: 'Development, debugging and testing. Led unit/e2e/manual testing and code review; optimized performance and readability.',
+		devTools: 'Vite, Jest, RTL, Playwright, Docker, Bitbucket/GitHub, Jenkins',
+		details: 'Dimensional offers its advisors multiple ways to analyze and visualize funds.',
+		links: [visit('https://www.dimensional.com/us-en/funds/dcor/us-core-equity-1-etf')],
 	},
 	{
 		id: 'small-business-insurance',
 		title: 'Small Business Insurance',
-		techStacks: 'React.js 16(Hook, Context), ReduxToolkit, React Router 5, Guidewire, Java',
-		devTechStacks: 'Chai, Mocha, sinon, RTL, Storybook, Cypress, Mockito, Spring Framework',
-		desc: 'Created the join/maintain process of Small business Insurance',
-		myRole: 'Leading Frontend team, Cowork with BE team as co-leader.',
-		href: 'https://www.usaa.com/insurance/small-business',
-		src: '/images/app-screenshots/small-business-insurance.png',
+		year: 2018,
+		type: 'web',
+		images: ['small-business-insurance'],
+		creature: 'pebblet',
+		origin: usaa,
+		summary: 'The join and maintain journeys of USAA small business insurance.',
+		moves: moves(['React 16 Hooks', 90], ['Redux Toolkit', 70], ['Java / Spring', 70], ['Guidewire', 60]),
+		role: 'Led the frontend team and co-led with the backend team.',
+		devTools: 'Chai, Mocha, Sinon, RTL, Storybook, Cypress, Mockito',
+		links: [visit('https://www.usaa.com/insurance/small-business')],
 	},
 	{
 		id: 'financial-readiness',
-		title: 'USAA Financial Readiness Assessments',
-		techStacks: 'React.js 15,16(Class, Hook), Redux, React Router 4, MS-DB2, Java',
-		devTechStacks: 'Chai, Mocha, sinon, Enzyme, Selenium, Mockito, Spock, Jax-RS(RestAPI)',
-		desc: 'Created a process for Financial Readiness Assessment and analyzations',
-		myRole: 'Develop/Debug/Architecture on both FE and BE',
-		href: 'https://mobile.usaa.com/advice/financial-readiness?akredirect=true',
-		src: '/images/app-screenshots/usaa-financial-readiness.png',
-	},
-];
-
-export const portfoliosInKr = [
-	{
-		id: 'lightening',
-		title: 'Project Bungae (Lightniing) - UAV Operation Panel',
-		techStacks: 'C#.Net, Flash/Action Script, XML, TCP/UDP, Serial(RS-232)',
-		desc: `A Visualization and control panel for UAV(Unmanned Aviation Vehicle).
-		It satisfied Korean Army department for the beautiful animation and smooth visualization.
-		Created All the panels and charts with Flash, all number parts with C#.Net panels,
-		With realtime data using UDP communication.`,
-		src: '/images/app-screenshots/ligntening.png',
-		myRole: 'Design/Architecture/Development on Client Application',
-		github: '',
-		gitlab: '',
-		npm: '',
-	},
-	{
-		id: 'global-report',
-		title: 'Global Report (Report generation tool)',
-		techStacks: 'HTML/CSS/Javascript/C#/PDF',
-		desc: `Converting manual reporting process to automated report process
-		reducing reporting time dramatically.
-		Introducing MV model (Model/View)
-		View/Print/PDF generation`,
-		github: 'https://github.com/wootra/GlobalReporter',
-		href: 'https://github.com/wootra/GlobalReporter',
-		src: ['/images/app-screenshots/global-report.png', '/images/app-screenshots/global-report2.png'],
-		myRole: 'A-Z, Plan, Introducing MV concept, Architecture, Design, Implement',
-	},
-	{
-		id: 'ifcc-dev-test-sw',
-		title: 'IFCC Device Test SW',
-		techStacks: 'C#.Net, Custom components, OpenGL, TCP/UDP, Serial(RS-232/RS-422), Can',
-		desc: `Automated testing software for IFCC device including data integrity, communication, and smoke test.
-		Before this software, all test had to be manually created in each project, but this software allowed to skip 
-		massive amount of redundant work. It also allowed injecting errors by easy UI, so improved testability dramatically.`,
-		src: '/images/app-screenshots/ifcc-testngine.png',
-		href: 'https://github.com/wootra/TestNetConnector',
-		myRole: `This project started from TestNetConnector which I made to improve manual testability for the team.
-		I used a lot of existing logic for this project and ended up as a new product of the company.(https://www.realtimewave.com/machate).
-		`,
-	},
-	{
-		id: 'testngine-1-0',
-		title: 'TestNgine 1.0',
-		techStacks: 'C#.Net, WCF, TCP/UDP, C, VxWorks(RTOS), Python(for loop), XML',
-		desc: `Connecting with high-powered Realtime OS(VxWorks), this application allowed creation, edit, and execution of dynamic testing scenarios by easy accessible UI.
-		Also allowing multi-depth scenario managed by XML which made it possible to be modularized.
-		PDF, Excel report
-		`,
-		src: '/images/app-screenshots/testngine1-0.png',
-		myRole: 'Initiated the project, Architecture, Implementation',
-	},
-	{
-		id: 'igte',
-		title: 'IGTE',
-		techStacks: 'C#.Net, WCF, TCP/UDP, C, VxWorks(RTOS), XML, MS-SQL',
-		desc: `Managing 6-DOF avionics models with database while developing Missiles to boost testing process`,
-		src: ['/images/app-screenshots/igte-1.png', '/images/app-screenshots/igte-2.png'],
-		myRole: 'Client SW development.',
-	},
-	{
-		id: 'f1-simulator',
-		title: 'F1 Simulator(UAV attack simulator)',
-		techStacks: 'MFC',
-		desc: `This project is a simple project to make the custom component library I made into a projection level. 
-		this project evelved to panel builder project`,
-		src: '/images/app-screenshots/f1-sim.png',
-		myRole: 'Client SW development, Custom component development',
-	},
-	{
-		id: 'smc-ste',
-		title: 'SMC-STE Test SW',
-		techStacks: 'MFC, XML',
-		desc: `This project is an advanced project from F1 simulator and proved the reusability of existing custom components.
-		Even though it is not pretty, this allowed customizing testability by placing pre-made custom components
-		as well as XML meta data. By accepting idea of this project, Panel Builder project can be started.`,
-		src: '/images/app-screenshots/smc-ste.png',
-		myRole: 'introducing POC of the reusable components mixing with XML meta data',
-	},
-	{
-		id: 'scenario-maker',
-		title: 'Scenario Maker',
-		techStacks: 'MFC, C, VxWorks',
-		desc: `improving TestNgine 1.0, this project enhanced real-time testability, timeline-based timing configuration, 
-		and low-level structure generator to parse data into C struct.`,
-		src: '/images/app-screenshots/scenario-maker.png',
-		href: 'https://www.realtimewave.com/systembridge',
-		myRole: `Client development, Embedded code architecuture and leading, and Development of embedeed core module. 
-		Giving the motivation of System Bridge(https://www.realtimewave.com/systembridge)`,
-	},
-	{
-		id: 'panel-builder',
-		title: 'Panel Builder(beta, 0.5)',
-		techStacks: 'MFC, XML, OpenGL, LUA, BCG Library, Air manager library',
-		desc: `Allow generation of hardware control/visualization dashboard.`,
-		src: '/images/app-screenshots/panel-builder-beta.png',
-		href: 'https://www.realtimewave.com/rpb',
-		myRole: 'Initiated panel builder project.',
+		title: 'Financial Readiness',
+		year: 2018,
+		type: 'data',
+		images: ['usaa-financial-readiness'],
+		origin: usaa,
+		summary: 'Financial readiness assessments and analysis for USAA members.',
+		moves: moves(['React 15 / 16', 80], ['Redux', 70], ['Java / JAX-RS', 80], ['DB2', 50]),
+		role: 'Development, debugging and architecture on both frontend and backend.',
+		devTools: 'Chai, Mocha, Sinon, Enzyme, Selenium, Mockito, Spock',
+		links: [visit('https://mobile.usaa.com/advice/financial-readiness?akredirect=true')],
 	},
 	{
 		id: 'active-sonar-simulator',
-		title: 'Active Sonar TX/RX Simulator',
-		techStacks: 'C++, Lab Windows/CVI, FFT algorithm',
-		desc: `simulate active sonar server to test initial stage of sonar development.
-		this software generated multiple frequency of wave, coding and decoding of frequency using FFT algorithm.`,
-		src: '/images/app-screenshots/active-sonar-sim.png',
-		myRole: 'requested to analyze the raw data signal. Analyzed the raw data, parsed the signal to remove header of encryption, generated chart.',
+		title: 'Active Sonar TX/RX Sim',
+		year: 2016,
+		type: 'signal',
+		images: ['active-sonar-sim'],
+		origin: eonic,
+		summary: 'Simulated an active sonar server for the early stage of sonar development.',
+		moves: moves(['C++', 90], ['FFT', 90], ['LabWindows/CVI', 70]),
+		role: 'Analyzed the raw data signal, parsed it to remove the encryption header and generated charts.',
+		details: 'Generated multiple wave frequencies, with coding and decoding of frequencies using the FFT algorithm.',
 	},
 	{
 		id: 'active-sonar-controller',
 		title: 'Active Sonar Test SW',
-		techStacks: 'C++, Lab Windows/CVI, FFT algorithm, multi-thread(Intel TBB)',
-		desc: `Performed actual testing for active-sonar using this application. 
-		Visualization of sonar signals, active status of each sensors, Beam patterns and high resolution frequencies.`,
-		src: [
-			'/images/app-screenshots/active-sonar-controller-1.png',
-			'/images/app-screenshots/active-sonar-controller-2.png',
+		year: 2016,
+		type: 'signal',
+		images: ['active-sonar-controller-1', 'active-sonar-controller-2'],
+		creature: 'shellbit',
+		origin: eonic,
+		summary: 'Ran real active sonar tests and visualized signals and beam patterns.',
+		moves: moves(['C++', 90], ['Intel TBB', 90], ['FFT', 80], ['LabWindows/CVI', 70]),
+		role: 'Tested 40 TX and 128 RX channels concurrently, and debugged real hardware issues with this software.',
+		details: 'Visualized sonar signals, the active status of each sensor, beam patterns and high resolution frequencies.',
+	},
+	{
+		id: 'lightening',
+		title: 'Project Bungae (UAV Panel)',
+		year: 2011,
+		type: 'systems',
+		images: ['ligntening'],
+		creature: 'finray',
+		origin: rtw,
+		summary: 'Visualization and control panel for an unmanned aerial vehicle.',
+		moves: moves(['C# .Net', 80], ['Flash / ActionScript', 90], ['UDP / TCP', 70], ['RS-232', 50]),
+		role: 'Design, architecture and development of the client application.',
+		details:
+			'Satisfied the Korean Army department with smooth, beautiful animation. Panels and charts were built in Flash, numeric panels in C#, fed by real-time UDP data.',
+	},
+	{
+		id: 'global-report',
+		title: 'Global Report',
+		year: 2011,
+		type: 'tool',
+		images: ['global-report', 'global-report2'],
+		origin: rtw,
+		summary: 'Automated a manual reporting process and cut reporting time dramatically.',
+		moves: moves(['C#', 80], ['HTML / CSS / JS', 70], ['PDF', 60]),
+		role: 'A to Z: planning, introducing the MV concept, architecture, design and implementation.',
+		details: 'Model/View separation with view, print and PDF generation.',
+		links: [github('https://github.com/wootra/GlobalReporter')],
+	},
+	{
+		id: 'ifcc-dev-test-sw',
+		title: 'IFCC Device Test SW',
+		year: 2011,
+		type: 'tool',
+		images: ['ifcc-testngine'],
+		creature: 'shellbit',
+		origin: rtw,
+		summary: 'Automated data integrity, communication and smoke tests for IFCC devices.',
+		moves: moves(['C# .Net', 90], ['OpenGL', 60], ['TCP / UDP', 80], ['RS-422 / CAN', 70]),
+		role: 'Grew out of TestNetConnector, which I made to improve manual testing, and became a company product.',
+		details:
+			'Before this software every test was created by hand in each project. It removed massive redundant work and made error injection easy through the UI.',
+		links: [
+			github('https://github.com/wootra/TestNetConnector'),
+			visit('https://www.realtimewave.com/machate'),
 		],
-		myRole: `Tested 40 TX channel and 128 RX channel concurrently powered by IntelTBB multithread API and Intel multi-core CPU.
-		Debugged actual hardware issues using this software.`,
+	},
+	{
+		id: 'testngine-1-0',
+		title: 'TestNgine 1.0',
+		year: 2011,
+		type: 'systems',
+		images: ['testngine1-0'],
+		origin: rtw,
+		summary: 'Create, edit and run dynamic test scenarios on a real-time OS.',
+		moves: moves(['C# / WCF', 80], ['C / VxWorks', 90], ['XML', 60], ['Python', 40]),
+		role: 'Initiated the project; architecture and implementation.',
+		details: 'Multi-depth scenarios managed in XML made them modular. PDF and Excel reports.',
+	},
+	{
+		id: 'igte',
+		title: 'IGTE',
+		year: 2011,
+		type: 'systems',
+		images: ['igte-1', 'igte-2'],
+		creature: 'pebblet',
+		origin: rtw,
+		summary: 'Managed 6-DOF avionics models in a database to speed up missile test development.',
+		moves: moves(['C# / WCF', 80], ['C / VxWorks', 70], ['MS-SQL', 60], ['TCP / UDP', 60]),
+		role: 'Client software development.',
+	},
+	{
+		id: 'f1-simulator',
+		title: 'F1 Simulator',
+		year: 2011,
+		type: 'systems',
+		images: ['f1-sim'],
+		creature: 'cogbug',
+		origin: rtw,
+		summary: 'UAV attack simulator that took my custom component library to a real project.',
+		moves: moves(['MFC', 90], ['C++', 80]),
+		role: 'Client development and custom component development.',
+		details: 'This project later evolved into the panel builder project.',
+	},
+	{
+		id: 'smc-ste',
+		title: 'SMC-STE Test SW',
+		year: 2011,
+		type: 'tool',
+		images: ['smc-ste'],
+		origin: rtw,
+		summary: 'Customizable test software built from reusable components and XML metadata.',
+		moves: moves(['MFC', 90], ['XML', 70]),
+		role: 'Introduced the proof of concept of reusable components combined with XML metadata.',
+		details: 'An advanced follow-up of the F1 simulator. Its idea started the Panel Builder project.',
+	},
+	{
+		id: 'scenario-maker',
+		title: 'Scenario Maker',
+		year: 2011,
+		type: 'systems',
+		images: ['scenario-maker'],
+		creature: 'octobyte',
+		origin: rtw,
+		summary: 'Better real-time testing with timeline-based timing and a C struct generator.',
+		moves: moves(['MFC', 80], ['C', 80], ['VxWorks', 90]),
+		role: 'Client development, led the embedded code architecture and built the embedded core module. It motivated System Bridge.',
+		details: 'An improvement over TestNgine 1.0.',
+		links: [visit('https://www.realtimewave.com/systembridge')],
+	},
+	{
+		id: 'panel-builder',
+		title: 'Panel Builder (beta)',
+		year: 2011,
+		type: 'tool',
+		images: ['panel-builder-beta'],
+		creature: 'sproutle',
+		origin: rtw,
+		summary: 'Generate hardware control and visualization dashboards.',
+		moves: moves(['MFC / BCG', 80], ['LUA', 70], ['OpenGL', 70], ['XML', 50]),
+		role: 'Initiated the panel builder project.',
+		links: [visit('https://www.realtimewave.com/rpb')],
 	},
 ];
