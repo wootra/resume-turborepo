@@ -20,13 +20,14 @@ if (existsSync(rootEnv)) process.loadEnvFile(rootEnv);
 export default defineConfig({
 	output: 'static',
 	site: 'https://www.sh-jun.com',
+	// the resume page became the career page
+	redirects: {
+		'/resume': '/career',
+		'/resume/pdfgen.pdf': '/career',
+		'/resume/simple.pdf': '/career',
+	},
 	adapter: vercel({
 		includeFiles: [
-			'assets/fonts/OpenSansEmoji.ttf',
-			'assets/fonts/RobotoCondensed-Bold.ttf',
-			'assets/fonts/RobotoCondensed-BoldItalic.ttf',
-			'assets/fonts/RobotoCondensed-Italic.ttf',
-			'assets/fonts/RobotoCondensed-Regular.ttf',
 			'assets/fonts3d/droid_sans_bold.typeface.json',
 			'assets/textures/stone.jpg',
 			'assets/textures/f-texture.png',
@@ -48,7 +49,6 @@ export default defineConfig({
 		}),
 		react({
 			include: [
-				'**/resume/**/*',
 				'**/react-games/**/*',
 				'**/react/**/*',
 				'**/react-apps/**/*',

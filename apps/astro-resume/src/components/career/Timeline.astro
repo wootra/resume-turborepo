@@ -1,0 +1,94 @@
+---
+import { elements } from '@/components/cards/types';
+import { portfolios } from '@/components/portfolio/consts';
+import { careers } from './consts';
+import './career.css';
+
+const month = (value: string) => {
+	const [year, number] = value.split('-').map(Number);
+	return new Date(Date.UTC(year, number - 1)).toLocaleDateString('en-US', {
+		month: 'short',
+		year: 'numeric',
+		timeZone: 'UTC',
+	});
+};
+const period = (start: string, end?: string) => `${month(start)} – ${end ? month(end) : 'Now'}`;
+const titles = new Map(portfolios.map(project => [project.id, project.title]));
+---
+
+<main class="career" data-career>
+	<h1>Career</h1>
+	<p class="hint">Pick a card on the timeline.</p>
+	<ol class="timeline">
+		{
+			careers.map(career => (
+				<li style={`--type:${elements[career.type].color}`}>
+					<span class="dot" aria-hidden="true" />
+					<span class="year" aria-hidden="true">
+						{career.start.slice(0, 4)}
+					</span>
+					<div class="floating">
+						<button type="button" class="mini" data-open={career.id} aria-haspopup="dialog">
+							<strong>{career.company}</strong>
+							<span>{career.title}</span>
+							<small>{period(career.start, career.end)}</small>
+							{!career.end && <em>NOW</em>}
+						</button>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+
+	{
+		careers.map(career => (
+			<dialog id={career.id} aria-labelledby={`${career.id}-name`} style={`--type:${elements[career.type].color}`}>
+				<div class="zoom">
+					<article class="sheet">
+						<button type="button" class="close" data-close aria-label="Close" autofocus>
+							✕
+						</button>
+						<header>
+							<p class="period">{period(career.start, career.end)}</p>
+							<h2 id={`${career.id}-name`}>{career.company}</h2>
+							<p class="title">{career.title}</p>
+							{career.note && <p class="note">{career.note}</p>}
+							<p class="industry">{career.industry}</p>
+							<h3>Technologies</h3>
+							<ul class="stack">
+								{career.techStacks.map(tech => (
+									<li>{tech}</li>
+								))}
+							</ul>
+							<a class="site" href={career.url} target="_blank" rel="noopener noreferrer">
+								Company site ↗
+							</a>
+						</header>
+						<div class="body">
+							<p>{career.description}</p>
+							<h3>Highlights</h3>
+							<ul class="highlights">
+								{career.highlights.map(text => (
+									<li>{text}</li>
+								))}
+							</ul>
+							<h3>Related projects</h3>
+							<p class="projects">
+								{career.projects
+									.filter(id => titles.has(id))
+									.map(id => (
+										<a href={`/portfolio#${id}`}>{titles.get(id)}</a>
+									))}
+							</p>
+						</div>
+						<span class="glare" aria-hidden="true" />
+					</article>
+				</div>
+			</dialog>
+		))
+	}
+</main>
+
+<script>
+	import './timeline';
+</script>

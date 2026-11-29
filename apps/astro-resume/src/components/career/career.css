@@ -1,0 +1,453 @@
+/*
+ * Narrow screens: a vertical timeline (newest on top) and a tall card.
+ * 768px and wider: a horizontal timeline (oldest on the left) and a wide card.
+ */
+.career {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 16px 16px 40px;
+}
+.career h1 {
+	margin: 0;
+	font-size: 1.6rem;
+	font-weight: 900;
+}
+.career .hint {
+	margin: 4px 0 20px;
+	font-size: 0.85rem;
+	color: #aab4d4;
+}
+
+/* ---------- vertical timeline ---------- */
+.timeline {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	width: min(400px, 100%);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.timeline::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 21px;
+	width: 3px;
+	border-radius: 3px;
+	background: linear-gradient(#a78bfa, #38bdf8, #2dd4bf, #94a3b833);
+}
+.timeline li {
+	position: relative;
+	padding-left: 56px;
+	perspective: 700px;
+}
+.timeline .dot {
+	position: absolute;
+	left: 14px;
+	top: calc(50% - 9px);
+	width: 17px;
+	height: 17px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #fff, var(--type) 55%, #0006);
+	box-shadow:
+		0 0 0 4px #070814,
+		0 0 16px 4px color-mix(in srgb, var(--type) 70%, transparent);
+}
+/* the stem from the dot to its card */
+.timeline li::after {
+	content: '';
+	position: absolute;
+	left: 31px;
+	top: 50%;
+	width: 25px;
+	height: 2px;
+	background: linear-gradient(90deg, var(--type), transparent);
+}
+.timeline .year {
+	position: absolute;
+	left: 0;
+	top: calc(50% + 14px);
+	width: 45px;
+	text-align: center;
+	font-size: 0.75rem;
+	font-weight: 900;
+	color: color-mix(in srgb, var(--type) 45%, white);
+	background: #070814;
+	border-radius: 6px;
+}
+
+.floating {
+	animation: hover-float 4.5s ease-in-out infinite;
+}
+.timeline li:nth-child(2) .floating {
+	animation-delay: -0.9s;
+}
+.timeline li:nth-child(3) .floating {
+	animation-delay: -1.8s;
+}
+.timeline li:nth-child(4) .floating {
+	animation-delay: -2.7s;
+}
+.timeline li:nth-child(5) .floating {
+	animation-delay: -3.6s;
+}
+
+.mini {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	width: 100%;
+	padding: 12px 14px;
+	font: inherit;
+	text-align: left;
+	color: #f8fafc;
+	border: 3px solid transparent;
+	border-radius: 14px;
+	background:
+		linear-gradient(165deg, color-mix(in srgb, var(--type) 34%, #12142a), #0d0f20 75%) padding-box,
+		linear-gradient(145deg, #fff8, var(--type) 30%, color-mix(in srgb, var(--type) 35%, #000) 70%, var(--type))
+			border-box;
+	box-shadow:
+		0 10px 24px #0009,
+		0 0 18px color-mix(in srgb, var(--type) 30%, transparent);
+	transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+	transition:
+		transform 0.18s ease-out,
+		box-shadow 0.25s,
+		opacity 0.2s;
+	cursor: pointer;
+}
+.mini:hover,
+.mini:focus-visible {
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--type) 80%, white),
+		0 0 30px color-mix(in srgb, var(--type) 75%, transparent),
+		0 14px 28px #0009;
+}
+.mini.is-open {
+	opacity: 0;
+}
+.mini strong {
+	font-size: 0.98rem;
+	font-weight: 900;
+	line-height: 1.25;
+}
+.mini span {
+	font-size: 0.8rem;
+	line-height: 1.3;
+	color: #dbe2f4;
+}
+.mini small {
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: color-mix(in srgb, var(--type) 45%, white);
+}
+.mini em {
+	position: absolute;
+	top: -9px;
+	right: 10px;
+	padding: 1px 8px;
+	font-size: 0.65rem;
+	font-style: normal;
+	font-weight: 800;
+	color: #10121f;
+	background: #fde047;
+	border-radius: 1em;
+}
+
+/* ---------- the large card ---------- */
+.career dialog {
+	width: 100%;
+	max-width: 100%;
+	height: 100%;
+	max-height: 100%;
+	margin: 0;
+	padding: 0;
+	color: #f8fafc;
+	background: transparent;
+	border: 0;
+}
+.career dialog[open] {
+	display: grid;
+	place-items: center;
+}
+.career dialog::backdrop {
+	background: #05060fb3;
+	opacity: 0;
+	transition: opacity 0.35s;
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+.career dialog.is-shown::backdrop {
+	opacity: 1;
+}
+html:has(.career dialog[open]) {
+	overflow: hidden;
+}
+/* tall card */
+.zoom {
+	width: min(420px, 92vw);
+	height: min(780px, 88vh);
+	height: min(780px, 88dvh);
+	perspective: 1400px;
+}
+.sheet {
+	position: relative;
+	box-sizing: border-box;
+	height: 100%;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 20px;
+	border: 6px solid transparent;
+	border-radius: 24px;
+	background:
+		linear-gradient(165deg, color-mix(in srgb, var(--type) 30%, #12142a), #0d0f20 55%) padding-box,
+		linear-gradient(145deg, #fff, var(--type) 30%, color-mix(in srgb, var(--type) 35%, #000) 70%, var(--type))
+			border-box;
+	box-shadow:
+		0 0 36px color-mix(in srgb, var(--type) 65%, transparent),
+		0 0 110px color-mix(in srgb, var(--type) 35%, transparent),
+		0 28px 60px #000c;
+	transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+	transition: transform 0.15s ease-out;
+}
+.sheet h2 {
+	margin: 0;
+	/* leaves room for the close button */
+	padding-right: 36px;
+	font-size: 1.7rem;
+	font-weight: 900;
+	line-height: 1.15;
+}
+.sheet h3 {
+	margin: 20px 0 8px;
+	font-size: 0.75rem;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: color-mix(in srgb, var(--type) 50%, white);
+}
+.sheet p {
+	margin: 0;
+	line-height: 1.6;
+}
+.sheet .period {
+	margin-bottom: 6px;
+	font-size: 0.85rem;
+	font-weight: 900;
+	color: color-mix(in srgb, var(--type) 45%, white);
+}
+.sheet .title {
+	margin-top: 8px;
+	font-weight: 800;
+	line-height: 1.35;
+}
+.sheet .note,
+.sheet .industry {
+	font-size: 0.82rem;
+	color: #aab4d4;
+}
+.stack {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.stack li {
+	padding: 3px 10px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	background: #ffffff12;
+	border: 1px solid color-mix(in srgb, var(--type) 60%, transparent);
+	border-radius: 2em;
+}
+.sheet .site {
+	display: inline-block;
+	margin-top: 16px;
+	font-size: 0.82rem;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.sheet .body {
+	margin-top: 18px;
+	padding-top: 18px;
+	font-size: 0.92rem;
+	color: #dbe2f4;
+	border-top: 1px solid #ffffff26;
+}
+.highlights {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.highlights li {
+	position: relative;
+	padding: 6px 0 6px 20px;
+	line-height: 1.5;
+}
+.highlights li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 13px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #fff, var(--type) 55%, #0006);
+}
+.sheet .projects {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.projects a {
+	padding: 5px 13px;
+	font-size: 0.8rem;
+	font-weight: 700;
+	border: 1px solid #ffffff3d;
+	border-radius: 2em;
+}
+.projects a:hover {
+	color: #10121f;
+	background: var(--type);
+}
+.close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 2;
+	width: 36px;
+	height: 36px;
+	font: inherit;
+	color: #fff;
+	background: #0009;
+	border: 1px solid #ffffff4d;
+	border-radius: 50%;
+	cursor: pointer;
+}
+/* light reflecting off the card */
+.glare {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: radial-gradient(circle at var(--mx, 30%) var(--my, 10%), #ffffff24, transparent 45%);
+	mix-blend-mode: screen;
+}
+
+/* ---------- horizontal timeline and wide card ---------- */
+@media (min-width: 768px) {
+	.timeline {
+		--card: min(250px, 27vw);
+		--stem: 34px;
+		/* height of the area above and below the line */
+		--side: 165px;
+		flex-direction: row-reverse;
+		gap: 0;
+		/* room on both ends for the cards that are wider than their column */
+		width: min(1200px, calc(100vw - var(--card) * 0.75));
+		height: calc(var(--side) * 2);
+	}
+	.timeline::before {
+		top: calc(50% - 1px);
+		bottom: auto;
+		left: calc(var(--card) * -0.3);
+		right: calc(var(--card) * -0.3);
+		width: auto;
+		height: 3px;
+		background: linear-gradient(90deg, #94a3b833, #94a3b8, #2dd4bf, #38bdf8, #fbbf24, #a78bfa);
+	}
+	.timeline li {
+		flex: 1;
+		padding: 0;
+	}
+	.timeline .dot {
+		left: calc(50% - 9px);
+		top: calc(50% - 9px);
+	}
+	.timeline li::after {
+		left: calc(50% - 1px);
+		top: calc(50% - var(--stem));
+		width: 2px;
+		height: calc(var(--stem) - 12px);
+		background: linear-gradient(transparent, var(--type));
+	}
+	/* cards take turns above and below the line */
+	.floating {
+		position: absolute;
+		left: calc(50% - var(--card) / 2);
+		bottom: calc(50% + var(--stem));
+		width: var(--card);
+	}
+	.timeline li:nth-child(even) .floating {
+		top: calc(50% + var(--stem));
+		bottom: auto;
+	}
+	.timeline li:nth-child(even)::after {
+		top: calc(50% + 12px);
+		transform: scaleY(-1);
+	}
+	.timeline .year {
+		left: calc(50% - 30px);
+		top: calc(50% + 18px);
+		width: 60px;
+		font-size: 0.9rem;
+		background: transparent;
+	}
+	.timeline li:nth-child(even) .year {
+		top: calc(50% - 38px);
+	}
+
+	/* wide card */
+	.zoom {
+		width: min(980px, 92vw);
+		height: min(580px, 88vh);
+		height: min(580px, 88dvh);
+	}
+	.sheet {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		grid-template-rows: minmax(0, 1fr);
+		gap: 24px;
+		overflow: hidden;
+		padding: 26px;
+	}
+	.sheet header,
+	.sheet .body {
+		min-height: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+	.sheet .body {
+		margin: 0;
+		/* the text starts below the close button */
+		padding: 36px 8px 0 24px;
+		border-top: 0;
+		border-left: 1px solid #ffffff26;
+	}
+}
+
+@keyframes hover-float {
+	50% {
+		translate: 0 -7px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.floating {
+		animation: none;
+	}
+	.mini,
+	.sheet,
+	.career dialog::backdrop {
+		transition: none;
+	}
+}
